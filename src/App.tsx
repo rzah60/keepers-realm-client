@@ -1,6 +1,7 @@
 // src/App.tsx
 import { useState } from 'react';
 import './App.css';
+import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 
 // --- Interfaces for our data structures ---
 interface InvestigatorSheet {
@@ -180,62 +181,71 @@ function App() {
                 <h2>{characterData.Name}</h2>
                 <p>{characterData.Occupation}</p>
             </header>
-
-            <div className="stats-grid">
-                <div className="stat-box">
-                    <label>HP</label>
-                    <div>
-                        <input type="number" value={characterData.HitPointsCurrent} 
-                               onChange={(e) => handleStatChange('HitPointsCurrent', e.target.value)} /> / {characterData.HitPointsMax}
+            <Tabs>
+              <TabList>
+                <Tab>Stats</Tab>
+                <Tab>Skills</Tab>
+                <Tab>Notes</Tab>
+              </TabList>
+              <TabPanel>
+                <div className="stats-grid">
+                    <div className="stat-box">
+                        <label>HP</label>
+                        <div>
+                            <input type="number" value={characterData.HitPointsCurrent} 
+                                  onChange={(e) => handleStatChange('HitPointsCurrent', e.target.value)} /> / {characterData.HitPointsMax}
+                        </div>
+                    </div>
+                    <div className="stat-box">
+                        <label>Sanity</label>
+                        <div>
+                            <input type="number" value={characterData.SanityCurrent}
+                                  onChange={(e) => handleStatChange('SanityCurrent', e.target.value)} /> / {characterData.SanityMax}
+                        </div>
+                    </div>
+                    <div className="stat-box">
+                        <label>MP</label>
+                        <div>
+                            <input type="number" value={characterData.MagicPointsCurrent}
+                                  onChange={(e) => handleStatChange('MagicPointsCurrent', e.target.value)} /> / {characterData.MagicPointsMax}
+                        </div>
+                    </div>
+                    <div className="stat-box">
+                        <label>Luck</label>
+                        <div>
+                            <input type="number" value={characterData.LuckCurrent}
+                                  onChange={(e) => handleStatChange('LuckCurrent', e.target.value)} /> / {characterData.LuckMax}
+                        </div>
                     </div>
                 </div>
-                <div className="stat-box">
-                    <label>Sanity</label>
-                    <div>
-                        <input type="number" value={characterData.SanityCurrent}
-                               onChange={(e) => handleStatChange('SanityCurrent', e.target.value)} /> / {characterData.SanityMax}
-                    </div>
-                </div>
-                <div className="stat-box">
-                    <label>MP</label>
-                    <div>
-                        <input type="number" value={characterData.MagicPointsCurrent}
-                               onChange={(e) => handleStatChange('MagicPointsCurrent', e.target.value)} /> / {characterData.MagicPointsMax}
-                    </div>
-                </div>
-                <div className="stat-box">
-                    <label>Luck</label>
-                    <div>
-                        <input type="number" value={characterData.LuckCurrent}
-                               onChange={(e) => handleStatChange('LuckCurrent', e.target.value)} /> / {characterData.LuckMax}
-                    </div>
-                </div>
-            </div>
 
-            <button onClick={handleSaveChanges} style={{width: '100%', marginBottom: '1rem'}}>Save Changes</button>
+                <button onClick={handleSaveChanges} style={{width: '100%', marginBottom: '1rem'}}>Save Changes</button>
 
-            <h3>Characteristics</h3>
-            {/* Characteristics remain static for now */}
-            <div className="stats-grid characteristics">
-                <div className="stat-box">STR: {characterData.Strength}</div>
-                <div className="stat-box">CON: {characterData.Constitution}</div>
-                <div className="stat-box">SIZ: {characterData.Size}</div>
-                <div className="stat-box">DEX: {characterData.Dexterity}</div>
-                <div className="stat-box">APP: {characterData.Appearance}</div>
-                <div className="stat-box">INT: {characterData.Intelligence}</div>
-                <div className="stat-box">POW: {characterData.Power}</div>
-                <div className="stat-box">EDU: {characterData.Education}</div>
-            </div>
-
-            <h3>Skills</h3>
-            <ul className="skills-list">
-                {Object.entries(characterData.Skills).map(([skill, value]) => (
-                    <li key={skill}>
-                        <span>{skill}</span>
-                        <span>{value}%</span>
-                    </li>
-                ))}
-            </ul>
+                <h3>Characteristics</h3>
+                {/* Characteristics remain static for now */}
+                <div className="stats-grid characteristics">
+                    <div className="stat-box">STR: {characterData.Strength}</div>
+                    <div className="stat-box">CON: {characterData.Constitution}</div>
+                    <div className="stat-box">SIZ: {characterData.Size}</div>
+                    <div className="stat-box">DEX: {characterData.Dexterity}</div>
+                    <div className="stat-box">APP: {characterData.Appearance}</div>
+                    <div className="stat-box">INT: {characterData.Intelligence}</div>
+                    <div className="stat-box">POW: {characterData.Power}</div>
+                    <div className="stat-box">EDU: {characterData.Education}</div>
+                </div>
+              </TabPanel>
+              <TabPanel>
+                <h3>Skills</h3>
+                <ul className="skills-list">
+                    {Object.entries(characterData.Skills).map(([skill, value]) => (
+                        <li key={skill}>
+                            <span>{skill}</span>
+                            <span>{value}%</span>
+                        </li>
+                    ))}
+                </ul>
+              </TabPanel>
+            </Tabs>
         </div>
     );
   };

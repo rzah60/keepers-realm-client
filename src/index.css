@@ -1,8 +1,11 @@
 /* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
 body {
-  font-family: sans-serif;
-  background-color: #222;
-  color: #eee;
+  font-family: 'Special Elite', serif;
+  background-image: url('./assets/stardust.png');
+  background-color: #e8e8e8; /* A fallback color */
+  color: #fdfcfc;
 }
 
 #root {
@@ -13,7 +16,9 @@ body {
 }
 
 input, button {
+  font-family: 'Special Elite', serif;
   font-size: 1.1em;
+  max-width: 100px;
   padding: 0.5em;
   margin: 0.5em;
   border-radius: 5px;
@@ -21,6 +26,7 @@ input, button {
 }
 
 button {
+  font-family: 'Special Elite', serif;
   cursor: pointer;
   background-color: #444;
   color: #eee;

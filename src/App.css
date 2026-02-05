@@ -17,17 +17,20 @@ li {
 
 .sheet-container {
   text-align: left;
+  background-image: url('./assets/textured_paper.png');
   background-color: #333;
   padding: 1rem;
   border-radius: 8px;
-  max-width: 600px;
+  max-width: 800px;
   margin: 0 auto;
+  color: #030303;
 }
 
 .sheet-header {
   border-bottom: 1px solid #555;
   padding-bottom: 0.5rem;
   margin-bottom: 1rem;
+  color: #030303;
 }
 
 .sheet-header h2 {
@@ -36,7 +39,7 @@ li {
 
 .sheet-header p {
   margin: 0;
-  color: #ccc;
+  color: #302f2f;
 }
 
 .stats-grid {
@@ -44,11 +47,13 @@ li {
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   margin-bottom: 1rem;
+  color: #fdfcfc;
 }
 
 .stat-box {
-  background-color: #444;
+  background-color: #626262;
   padding: 10px;
+  max-width: 175px;
   border-radius: 4px;
   text-align: center;
 }
@@ -65,7 +70,53 @@ li {
   display: flex;
   justify-content: space-between;
   padding: 4px 8px;
-  background-color: #3a3a3a;
+  background-color: #626262;
   border-radius: 4px;
   margin-bottom: 5px;
+  color: #fdfcfc;
+}
+
+.react-tabs {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.react-tabs__tab-list {
+  border-bottom: 3px solid #aaa;
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.react-tabs__tab {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-bottom: none;
+  bottom: -10px;
+  position: relative;
+  list-style: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  background: #626262;
+  border-radius: 5px 5px 0 0;
+  color: white;
+  border-color: #aaa;
+}
+
+.react-tabs__tab--selected {
+  background: #444;
+  border-color: #aaa;
+  color: white;
+  border-radius: 5px 5px 0 0;
+}
+
+.react-tabs__tab--disabled {
+  color: GrayText;
+  cursor: default;
+}
+
+.react-tabs__tab-panel {
+  display: none;
+}
+
+.react-tabs__tab-panel--selected {
+  display: block;
 }
